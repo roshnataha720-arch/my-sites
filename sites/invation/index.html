@@ -1,8 +1,13 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بانگهێشتی خوانی ئێوارە</title>
-<meta name="claude:search" content="Kurdish (Sorani) digital dinner party invitation, right-to-left. Opens on a painted green wooden door with a butterfly resting on it; the butterfly flies away, the padlock drops and the door swings open into the invitation. Shows a personalised greeting for each guest from the link, countdown, evening programme, venue with open-in-maps button and RSVP via WhatsApp. The owner can switch on an edit mode to change names, times and places and republish.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap">
-<style id="css">
+<style>
+body{margin:0}
+
   /* Layout: a brick wall with a painted green door fills the screen; the door opens and the camera walks in to one centred column (hero, countdown, programme, venue, RSVP). */
   :root {
     --bg: #1c1020;
@@ -147,10 +152,21 @@
   .status { min-height: 1.6em; margin: .6rem 0 0; font-size: .9rem; color: var(--muted); }
   .glink { display: block; margin-top: .6rem; word-break: break-all; direction: ltr; text-align: left; font-size: .8rem; color: var(--ink); }
   body.editing .page { padding-bottom: 62vh; }
+
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#ff8f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بانگهێشتنامە">
+</head>
+<body>
 <div id="app"></div>
 <script type="application/json" id="state">{"title":"خوانی ئێوارە","lead":"ماڵمان بە هاتنی ئێوە ڕووناک دەبێتەوە. بە دڵێکی کراوەوە بانگهێشتتان دەکەین بۆ خوانی ئێوارە، با لە دەوری یەک سفرە کۆ ببینەوە و ئێوارەیەکی خۆش دروست بکەین کە لەبیر نەچێتەوە.","hosts":"شارۆ و ڕۆشنا","dt":"2026-12-18T19:30","venue":"ماڵی شارۆ و ڕۆشنا","address":"سلێمانی، گەڕەکی هەواری شار","mapQuery":"Sulaymaniyah","phone":"","note":"","schedule":[]}</script>
-<script id="code">
+<script>
+
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var AR = "٠١٢٣٤٥٦٧٨٩";
@@ -425,36 +441,7 @@
     var s = document.createElement("p"); s.className = "status"; s.id = "status"; sh.appendChild(s);
   }
 
-  function buildDoc() {
-    var RESET = ":root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
-    var json = JSON.stringify(st).replace(/</g, "\\u003c");
-    var CLOSE = "</" + "script>";
-    var page =
-      "<title>بانگهێشتی خوانی ئێوارە</title>" +
-      '<meta name="claude:search" content="' + document.querySelector('meta[name="claude:search"]').getAttribute("content").replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' +
-      '<meta name="claude:viewport-fit-sides" content="cover">' +
-      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Vazirmatn:wght@300;400;600&display=swap">' +
-      '<style id="css">' + $("css").textContent + "</style>" +
-      '<div id="app"></div>' +
-      '<script type="application/json" id="state">' + json + CLOSE +
-      '<script id="code">' + $("code").textContent + CLOSE;
-    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + "</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<meta name="theme-color" content="#ff8f8f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="بانگهێشتنامە">
-</head><body>" + page + "<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js");
-  });
-}
-</script>
-</body></html>";
-  }
+  function buildDoc() { return ""; }
   function setStatus(t) { var s = $("status"); if (s) s.textContent = t; }
   function publish() {
     if (!art) return;
@@ -484,4 +471,14 @@ if ("serviceWorker" in navigator) {
   }
   window.addEventListener("hashchange", function () { location.reload(); });
 })();
+
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body>
+</html>
