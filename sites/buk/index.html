@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ئاسۆ و ڕۆژان</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn:wght@400;600;800&display=swap">
+<style>body{margin:0;background:#12302a}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1c6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بووک">
+</head>
+<body>
+<style>.inv{background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9;padding:24px 14px;direction:rtl;text-align:center;font-size:16px}
+.inv *{box-sizing:border-box}
+.inv p,.inv h1{margin:0}
+.sheet{max-width:520px;margin:0 auto;border:1px solid var(--acc);padding:6px}
+.frame{border:1px solid var(--line);padding:34px 18px 30px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.intro{font-size:.95rem;max-width:30ch;opacity:.9}
+.names{font-family:"Noto Naskh Arabic","Vazirmatn",serif;font-weight:700;font-size:clamp(2.3rem,10vw,3.2rem);line-height:1.4;display:flex;flex-direction:column;align-items:center}
+.amp{color:var(--acc);font-size:1.6rem;line-height:1.2}
+.tag{color:var(--acc);font-weight:600;font-size:1.05rem}
+.orn{color:var(--acc);display:block}
+.when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:100%}
+.when .a,.when .c{font-weight:600;font-size:1.05rem}
+.when .day{font-size:3.6rem;font-weight:800;color:var(--acc);line-height:1}
+.time{font-weight:600}
+.venue{display:flex;flex-direction:column;gap:2px}
+.venue b{font-size:1.2rem}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.cd div{background:var(--soft);border:1px solid var(--line);padding:10px 2px 6px}
+.cd b{display:block;font-size:1.6rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.cd span{font-size:.78rem;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-block;padding:10px 22px;border:1px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.fill{background:var(--acc);color:var(--bg)}
+.fam{font-size:.95rem;opacity:.9}
+.note{font-family:"Noto Naskh Arabic","Vazirmatn",serif;font-size:1.25rem;color:var(--acc);font-weight:700}</style><div class="inv" style="--bg:#12302a;--ink:#f3ecd8;--acc:#d6b25e;--soft:#1a4238;--line:rgba(214,178,94,.45)"><div class="sheet"><div class="frame"><p class="intro">بە خۆشی و شادییەوە ئێوەی خۆشەویست بانگهێشت دەکەین</p><h1 class="names"><span>ئاسۆ</span><span class="amp">و</span><span>ڕۆژان</span></h1><p class="tag">ئاهەنگی هاوسەرگیری</p><svg class="orn" viewBox="0 0 120 12" width="120" height="12" aria-hidden="true"><path d="M0 6H48M72 6H120" stroke="currentColor" stroke-width="1" fill="none"/><path d="M60 1L65 6L60 11L55 6Z" fill="currentColor"/></svg><div class="when"><span class="a">هەینی</span><span class="day">١٢</span><span class="c">شوبات ٢٠٢٧</span></div><p class="time">کاتژمێر ٧:٠٠ ی ئێوارە</p><div class="venue"><b>هۆڵی نموونە</b><span>سلێمانی</span></div><div class="cd" data-cd><div><b data-u="d">٠</b><span>ڕۆژ</span></div><div><b data-u="h">٠</b><span>کاتژمێر</span></div><div><b data-u="m">٠</b><span>خولەک</span></div><div><b data-u="s">٠</b><span>چرکە</span></div></div><p class="note">بوونی ئێوە شادی ئێمەیە</p></div></div></div>
+<script>
+function startCountdown(root, ts) {
+    var el = root.querySelector('[data-cd]');
+    if (!el) return function () {};
+    var D = '٠١٢٣٤٥٦٧٨٩';
+    function k(n) { return String(n).replace(/\d/g, function (d) { return D.charAt(d); }); }
+    var nodes = {
+      d: el.querySelector('[data-u="d"]'), h: el.querySelector('[data-u="h"]'),
+      m: el.querySelector('[data-u="m"]'), s: el.querySelector('[data-u="s"]')
+    };
+    function tick() {
+      var left = Math.max(0, ts - Date.now());
+      var s = Math.floor(left / 1000);
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      nodes.d.textContent = k(d); nodes.h.textContent = k(h);
+      nodes.m.textContent = k(m); nodes.s.textContent = k(s);
+      if (left === 0) el.style.display = 'none';
+    }
+    tick();
+    var id = setInterval(tick, 1000);
+    return function () { clearInterval(id); };
+  }
+startCountdown(document, 1802448000000);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body>
+</html>
