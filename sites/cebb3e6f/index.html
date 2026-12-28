@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نامەیەک بۆ چرا</title>
+<meta name="description" content="وێبسایتێکی خۆشەویستی و گاڵتەئامێزانە بۆ هاوڕێم چرا.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #fff0f5;
+    --panel: #ffffff;
+    --ink: #3a102b;
+    --muted: #8a5676;
+    --accent: #e0245e;
+    --accent-ink: #ffffff;
+    --soft: #ffc9dc;
+    --mint: #5ec9ad;
+    --font: "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+    --font-letter: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #220d1c; --panel: #33152a; --ink: #ffe8f2; --muted: #d6a4c1; --accent: #ff5c8a; --accent-ink: #250818; --soft: #5c2347;
+      color-scheme: dark;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  [hidden] { display: none !important; }
+  html { height: 100%; }
+  body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.75; overflow-x: hidden; }
+  .page { position: relative; z-index: 1; max-width: 46rem; margin-inline: auto; box-sizing: border-box; min-height: 100vh; padding-block: max(2rem, env(safe-area-inset-top, 0px)) max(3rem, env(safe-area-inset-bottom, 0px)); padding-inline: max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: .6rem; }
+  .gate { max-width: 28rem; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-block: auto; position: relative; z-index: 3; }
+  .tag { margin: 0; background: var(--soft); color: var(--accent); font-weight: 800; font-size: .85rem; padding: .15rem 1rem; border-radius: 999px; }
+  h1 { font-size: 1.55rem; font-weight: 800; line-height: 1.4; margin: .4rem 0 0; }
+  .love { font-size: 2rem; font-weight: 800; line-height: 1.35; margin: 0; color: var(--accent); }
+  .q { font-size: 1.25rem; font-weight: 600; margin: .2rem 0 .6rem; }
+
+  .heart { width: min(13rem, 56vw); height: auto; margin-block: .6rem .1rem; overflow: visible; filter: drop-shadow(0 14px 20px rgba(216, 27, 96, .35)); animation: beat 1.3s ease-in-out infinite; transform-origin: 50% 60%; pointer-events: none; }
+  .heart .crack, .heart .plaster, .heart .plaster2 { display: none; }
+  .heart.n1 .plaster, .heart.n2 .plaster, .heart.n3 .plaster, .heart.n4 .plaster, .heart.n5 .plaster, .heart.n6 .plaster { display: block; }
+  .heart.n3 .crack, .heart.n4 .crack, .heart.n5 .crack, .heart.n6 .crack { display: block; }
+  .heart.n4 .plaster2, .heart.n5 .plaster2, .heart.n6 .plaster2 { display: block; }
+  .heart.n1, .heart.n2, .heart.n3, .heart.n4, .heart.n5, .heart.n6 { animation: wobble .5s ease-in-out 2; }
+  .heart.yes { animation: beat .7s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.07); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 70% { transform: scale(1); } }
+  @keyframes wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+  .ecg { width: min(15rem, 66vw); height: 2.2rem; color: var(--accent); margin-bottom: .4rem; pointer-events: none; }
+  .ecg path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: trace 2.2s linear infinite; }
+  .ecg.bad { color: #ff9f1c; }
+  .ecg.bad path { animation-duration: .7s; }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+  .say { min-height: 4.4rem; display: flex; align-items: center; justify-content: center; margin: 0; background: var(--panel); border: 2px solid var(--soft); border-radius: 18px; padding: .6rem 1rem; width: 100%; box-sizing: border-box; font-weight: 600; }
+  .say.pop { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.92); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+
+  .btns { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .8rem; min-height: 5.5rem; flex-wrap: wrap; position: relative; z-index: 5; width: 100%; }
+  button { font: inherit; cursor: pointer; position: relative; z-index: 6; touch-action: manipulation; -webkit-tap-highlight-color: rgba(224, 36, 94, 0.2); }
+  .yes {
+    background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; font-weight: 800;
+    padding: .65rem 2.2rem; font-size: 1.15rem; box-shadow: 0 8px 20px rgba(224, 36, 94, .35);
+    transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease;
+    will-change: transform;
+  }
+  .yes.locked { animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(0, 0) scale(1.06); } }
+  .no {
+    background: var(--panel); color: var(--muted); border: 2px solid var(--soft); border-radius: 999px;
+    font-weight: 600; padding: .55rem 1.4rem;
+    transform: scale(calc(1 - var(--n, 0) * .12));
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .no.shake { animation: shake .4s; }
+  @keyframes shake { 0%, 100% { translate: 0; } 20% { translate: -8px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 6px; } }
+
+  .letter { width: 100%; max-width: 35rem; box-sizing: border-box; background: var(--panel); border-radius: 22px; padding: 1.5rem 1.35rem; text-align: start; font-family: var(--font-letter); font-size: 1.14rem; line-height: 2; box-shadow: 0 14px 34px rgba(224, 36, 94, .16); border: 2px solid var(--soft); animation: pop .6s ease-out; }
+  .letter p { margin: 0 0 .65rem; }
+  .letter .by { text-align: end; color: var(--accent); font-weight: 600; margin: .4rem 0 0; }
+  .thanks { font-size: 1.7rem; font-weight: 800; line-height: 1.4; margin: .2rem 0 0; color: var(--accent); }
+
+  .section-title { width: 100%; text-align: start; font-size: 1.28rem; font-weight: 800; margin: 1.5rem 0 .55rem; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; width: 100%; }
+  .card { background: var(--panel); border: 2px solid var(--soft); border-radius: 20px; padding: 1.1rem; text-align: start; box-shadow: 0 10px 24px rgba(224, 36, 94, .08); display: flex; flex-direction: column; gap: .45rem; }
+  .emoji { font-size: 1.5rem; }
+  .card-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .card-text { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .links { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; margin-top: 1.4rem; }
+  .wa { display: inline-flex; align-items: center; background: #22b35a; color: #fff; text-decoration: none; font-weight: 800; border-radius: 999px; padding: .6rem 1.4rem; }
+  .again { background: transparent; color: var(--muted); border: 2px solid var(--soft); border-radius: 999px; font-weight: 600; padding: .5rem 1.2rem; }
+
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .bg svg { position: absolute; color: var(--accent); opacity: .12; animation: float 9s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-22px) rotate(8deg); } }
+  .rain { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+  .rain svg { position: absolute; top: -12vh; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(125vh) rotate(var(--r, 360deg)); } }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1c6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نامەیەک بۆ چ">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<main class="page">
+  <div class="gate" id="gate">
+    <p class="tag">نامەیەک تایبەت بۆ چرا</p>
+    <h1 id="hello">سڵاو، چرا گیان</h1>
+
+    <svg class="heart" id="heart" viewBox="0 0 100 100" role="img" aria-label="دڵ">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a8a"/><stop offset=".55" stop-color="#d81b60"/><stop offset="1" stop-color="#8e0e3f"/></linearGradient>
+      </defs>
+      <path d="M50 90C8 60 4 30 27 19C39 14 50 21 50 30C50 21 61 14 73 19C96 30 92 60 50 90Z" fill="url(#hg)"/>
+      <path class="crack" d="M50 30L45 41L54 49L46 62L52 72" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75"/>
+      <g class="plaster" transform="rotate(-28 70 38)"><rect x="56" y="31" width="30" height="13" rx="6.5" fill="#ffd9a8"/><rect x="66" y="31" width="10" height="13" fill="#f2b97c"/></g>
+      <g class="plaster2" transform="rotate(24 32 70)"><rect x="18" y="63" width="30" height="13" rx="6.5" fill="#ffd9a8"/><rect x="28" y="63" width="10" height="13" fill="#f2b97c"/></g>
+    </svg>
+    <svg class="ecg" id="ecg" viewBox="0 0 200 40" aria-hidden="true"><path d="M0 20H52L60 20L68 6L79 35L88 12L95 20H122L130 20L137 8L148 33L156 20H200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+    <section id="ask" style="width:100%">
+      <p class="love">من تۆم زۆر زۆر خۆشدەوێت، چرا.</p>
+      <p class="q">تۆش منت خۆش دەوێت؟</p>
+      <p class="say" id="say" aria-live="polite">هەوڵ بدە دەست لە «بەڵێ» بدەیت ئەگەر دەتوانیت! 😂</p>
+      <div class="btns" id="btns">
+        <button class="yes" id="yes" type="button">بەڵێ</button>
+        <button class="no" id="no" type="button">نەخێر</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="done" style="width:100%" hidden>
+    <p class="thanks">ئەی بەڵێ! دوای ئەو هەموو «نەخێر»ە هەر گەیشتیتە «بەڵێ»!</p>
+    <div class="letter" style="margin-inline:auto;margin-top:1rem">
+      <p>چرا گیان،</p>
+      <p>هەرچەندە سەرەتا دوگمەی «بەڵێ» لێت ڕادەکات و ناچار بوویت هەموو «نەخێر»ەکان تاقی بکەیتەوە، بەڵام لە ڕاستیدا جێگای تۆ لە دڵمدا هەمیشە بێ ڕکابەرە.</p>
+      <p>سوپاس بۆ هاوڕێیەتیت، بۆ پێکەنینەکانت، و بۆ ئەوەی لە هەموو کاتێکدا ڕووناکییەکیت بۆم.</p>
+      <p class="by" id="by"></p>
+    </div>
+
+    <h2 class="section-title">بۆچی چرا تایبەتە؟</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="emoji">✨</span>
+        <h3 class="card-title">هاوڕێی ڕاستەقینە</h3>
+        <p class="card-text">لە خۆشی و ناخۆشیدا، دەنگت هەمیشە ئارامیم پێ دەبەخشێت.</p>
+      </article>
+      <article class="card">
+        <span class="emoji">🏃‍♀️</span>
+        <h3 class="card-title">پاڵەوانی ڕاکردنی «بەڵێ»</h3>
+        <p class="card-text">تەنانەت دوگمەکەش دەیویست تۆزێک ماندووت بکات پێش ئەوەی ڕازی بێت.</p>
+      </article>
+      <article class="card">
+        <span class="emoji">💛</span>
+        <h3 class="card-title">دڵێکی پاک</h3>
+        <p class="card-text">هەمیشە خۆشم دەوێیت، بە بێ هیچ مەرجێک.</p>
+      </article>
+    </div>
+
+    <div class="links">
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">وەڵامی بدەرەوە لە واتساپ</a>
+      <button class="again" id="again" type="button">دووبارەی بکەرەوە</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var SENDER = "ڕۆشنا";
+  var PHONE = "";
+  var MAX_NO = 5;
+  var noCount = 0;
+  var unlocked = false;
+  var dodgeIndex = 0;
+
+  var NO_MESSAGES = [
+    "یەکەم «نەخێر»! هێشتا دوگمەی بەڵێ ڕادەکات 😅",
+    "دووەم «نەخێر»! دەستت زۆر خێرا نییە چرا.",
+    "سێیەم «نەخێر»! دڵەکەم پلاستەری پێویست بوو.",
+    "چوارەم «نەخێر»! تەنها یەک «نەخێر»ی تر ماوە تا بەڵێ بوەستێت.",
+    "تەواو! «نەخێر» ڕۆشت و ئیتر «بەڵێ» لە شوێنی خۆی وەستا — ئێستا کرتەی بکە!"
+  ];
+
+  var DODGES = [
+    { x: 110, y: -24 },
+    { x: -120, y: 26 },
+    { x: 95, y: 38 },
+    { x: -95, y: -38 },
+    { x: 0, y: -52 },
+    { x: 130, y: 12 }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  function setGreeting() {
+    if ($("by")) $("by").textContent = "بە خۆشەویستییەوە، " + SENDER;
+  }
+
+  function renderBg() {
+    var bgEl = $("bg");
+    if (!bgEl) return;
+    var HEART = '<path d="M50 90C8 60 4 30 27 19C39 14 50 21 50 30C50 21 61 14 73 19C96 30 92 60 50 90Z" fill="currentColor"/>';
+    var html = "";
+    for (var i = 0; i < 9; i++) {
+      var s = 26 + Math.round(Math.random() * 40);
+      html += '<svg viewBox="0 0 100 100" width="' + s + '" height="' + s + '" style="left:' + Math.round(Math.random() * 92) + '%;top:' + Math.round(Math.random() * 92) + '%;animation-delay:' + (-Math.random() * 9).toFixed(1) + 's">' + HEART + '</svg>';
+    }
+    bgEl.innerHTML = html;
+  }
+
+  function say_(text) {
+    var say = $("say");
+    if (!say) return;
+    say.textContent = text;
+    say.classList.remove("pop");
+    void say.offsetWidth;
+    say.classList.add("pop");
+  }
+
+  function dodgeYes(e) {
+    if (unlocked) return;
+    if (e && e.cancelable) e.preventDefault();
+    var yes = $("yes");
+    if (!yes) return;
+    var spot = DODGES[dodgeIndex % DODGES.length];
+    dodgeIndex++;
+    yes.style.transform = "translate(" + spot.x + "px, " + spot.y + "px)";
+    say_("ئۆپس! دوگمەی «بەڵێ» ڕایکرد 😂 سەرەتا «نەخێر»ەکان تەواو بکە.");
+  }
+
+  function rain() {
+    var HEART = '<path d="M50 90C8 60 4 30 27 19C39 14 50 21 50 30C50 21 61 14 73 19C96 30 92 60 50 90Z" fill="currentColor"/>';
+    var box = document.createElement("div");
+    box.className = "rain";
+    box.setAttribute("aria-hidden", "true");
+    var colors = ["#e0245e", "#ff7aa6", "#5ec9ad", "#ff5c8a"], html = "";
+    for (var i = 0; i < 46; i++) {
+      var size = 16 + Math.round(Math.random() * 26);
+      html += '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" style="color:' + colors[i % colors.length] + ';left:' + Math.round(Math.random() * 96) + '%;animation-duration:' + (3.2 + Math.random() * 3.2).toFixed(1) + 's;animation-delay:' + (Math.random() * 1.6).toFixed(1) + 's;--r:' + (Math.round(Math.random() * 720) - 360) + 'deg">' + HEART + '</svg>';
+    }
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 8500);
+  }
+
+  function handleNo() {
+    if (unlocked) return;
+    noCount++;
+    var heart = $("heart"), ecg = $("ecg"), yes = $("yes"), no = $("no");
+    say_(NO_MESSAGES[Math.min(noCount - 1, NO_MESSAGES.length - 1)]);
+    if (heart) heart.setAttribute("class", "heart n" + Math.min(noCount, 6));
+    if (ecg) ecg.setAttribute("class", "ecg bad");
+    if (no) {
+      no.style.setProperty("--n", noCount);
+      no.classList.remove("shake");
+      void no.offsetWidth;
+      no.classList.add("shake");
+    }
+    if (noCount >= MAX_NO) {
+      unlocked = true;
+      if (no) {
+        no.style.opacity = "0";
+        setTimeout(function () { no.hidden = true; no.style.display = "none"; }, 300);
+      }
+      if (yes) {
+        yes.style.transform = "translate(0, 0) scale(1.12)";
+        yes.classList.add("locked");
+      }
+    }
+  }
+
+  function handleYes(e) {
+    if (!unlocked) {
+      dodgeYes(e);
+      return;
+    }
+    var heart = $("heart"), ecg = $("ecg"), ask = $("ask"), done = $("done"), wa = $("wa");
+    if (heart) heart.setAttribute("class", "heart yes");
+    if (ecg) ecg.setAttribute("class", "ecg");
+    if (ask) { ask.hidden = true; ask.style.display = "none"; }
+    if (done) { done.hidden = false; done.style.display = "block"; }
+    if (wa) {
+      var cleanPhone = String(PHONE).replace(/[^0-9]/g, "");
+      wa.href = cleanPhone
+        ? "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent("منیش تۆم زۆر زۆر خۆشدەوێت، چرا ❤️")
+        : "https://wa.me/?text=" + encodeURIComponent("منیش تۆم زۆر زۆر خۆشدەوێت، چرا ❤️");
+    }
+    rain();
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) {}
+  }
+
+  var yesBtn = $("yes");
+  if (yesBtn) {
+    yesBtn.addEventListener("pointerenter", dodgeYes);
+    yesBtn.addEventListener("pointerdown", function (e) {
+      if (!unlocked) dodgeYes(e);
+    });
+    yesBtn.addEventListener("click", handleYes);
+  }
+
+  document.addEventListener("click", function (e) {
+    var target = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!target) return;
+    if (target.id === "no") handleNo();
+    else if (target.id === "again") {
+      noCount = 0;
+      unlocked = false;
+      dodgeIndex = 0;
+      var heart = $("heart"), ecg = $("ecg"), yes = $("yes"), no = $("no"), ask = $("ask"), done = $("done");
+      if (heart) heart.setAttribute("class", "heart");
+      if (ecg) ecg.setAttribute("class", "ecg");
+      if (yes) { yes.style.transform = ""; yes.classList.remove("locked"); }
+      if (no) { no.style.removeProperty("--n"); no.hidden = false; no.style.display = ""; no.style.opacity = ""; }
+      say_("هەوڵ بدە دەست لە «بەڵێ» بدەیت ئەگەر دەتوانیت! 😂");
+      if (done) { done.hidden = true; done.style.display = "none"; }
+      if (ask) { ask.hidden = false; ask.style.display = "block"; }
+    }
+  });
+
+  setGreeting();
+  renderBg();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body>
+</html>
