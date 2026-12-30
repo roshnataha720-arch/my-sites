@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9faff">
+<title>توانای منداڵ | فێربوون بە یاری</title>
+<style>
+:root{--ink:#16465b;--muted:#62808d;--blue:#20a9d0;--sky:#e9faff;--cream:#fff8e8;--orange:#ff9c4a;--green:#62c69b;--pink:#ff9fbd;--line:#dceff3;--shadow:0 10px 30px #1b6a8012}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e9faff,#fff 44%,#fff9ef);font-family:Tahoma,"Arial",sans-serif;color:var(--ink);min-height:100vh}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #ffad55;outline-offset:3px}.app{max-width:1080px;margin:auto;padding:16px 16px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}.logo{width:55px;height:55px;border-radius:19px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);font-size:32px}.brand h1{font-size:22px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:4px 0 0}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 14px;color:var(--ink);font-weight:bold}.hero{background:linear-gradient(120deg,#bceefa,#e8f9ff 62%,#fff0d9);border-radius:28px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:var(--shadow);overflow:hidden}.hero h2{font-size:clamp(22px,4vw,34px);margin:0 0 8px}.hero p{margin:0 0 16px;color:#386779;line-height:1.8}.bird{font-size:clamp(72px,12vw,118px);filter:drop-shadow(0 10px 8px #24758b22);flex-shrink:0;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}.primary{background:var(--blue);color:white;border-radius:15px;padding:12px 18px;font-weight:bold;box-shadow:0 5px 0 #1386a9}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section-head h3{margin:0;font-size:19px}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:21px;padding:14px 8px;min-height:126px;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.18s}.cat:hover{transform:translateY(-3px)}.cat .emoji{font-size:35px}.cat b{font-size:14px}.cat small{font-size:11px;color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick button{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:right;display:flex;align-items:center;gap:12px;color:var(--ink);box-shadow:var(--shadow)}.quick span{font-size:27px}.quick b{display:block}.quick small{color:var(--muted);display:block;margin-top:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-top:18px}.hidden{display:none!important}.back{background:#eef9fc;color:var(--ink);border-radius:12px;padding:9px 13px;margin-bottom:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.learn-card{background:#f4fbfd;border:1px solid var(--line);border-radius:19px;padding:16px;text-align:center;color:var(--ink)}.learn-card .pic{font-size:48px;display:block;margin:4px}.learn-card strong{display:block;font-size:18px;margin:8px}.learn-card button{background:#dff5fb;color:#14637b;border-radius:12px;padding:8px 12px;margin-top:5px}.activity{background:#f7fcfd;border-radius:20px;padding:20px;text-align:center}.activity .big{font-size:75px;margin:12px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.choice{background:white;border:2px solid var(--line);border-radius:15px;padding:13px;color:var(--ink);font-weight:bold}.choice.good{border-color:#54c58c;background:#eafff3}.choice.bad{border-color:#ff879c;background:#fff0f3}.feedback{font-weight:bold;min-height:28px;margin:14px 0 0}.bar{height:10px;background:#e9f2f4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:0;transition:.3s}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#eef8fa;color:var(--ink);border-radius:99px;padding:9px 13px}.tabs button.active{background:var(--blue);color:white}.parent-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f3fbfd;border-radius:16px;padding:14px;text-align:center}.stat strong{font-size:24px;display:block}.stat small{color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:26px 0}.modal{position:fixed;inset:0;background:#0d344c88;display:grid;place-items:center;padding:18px;z-index:10}.modal-box{max-width:420px;width:100%;background:white;border-radius:24px;padding:22px;text-align:center}.modal-box h3{margin-top:0}.modal-box button{margin:6px}.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:500px;margin:15px auto}.tile{aspect-ratio:1;background:#c9eff8;border-radius:15px;font-size:30px;color:var(--ink)}.tile.revealed,.tile.matched{background:#fff7e5}.tile.matched{opacity:.55}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:650px){.app{padding:12px 12px 80px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:1fr}.hero{padding:18px}.hero p{font-size:13px}.brand h1{font-size:19px}.pill{padding:8px 10px;font-size:12px}.parent-stat{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1c6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="توانای منداڵ">
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">🐦</div><div><h1>توانای منداڵ</h1><p>فێربوون، یاریکردن، گەشەکردن</p></div></div><button class="pill" id="soundToggle" aria-label="دەنگ">🔊 تاقیکردنەوەی دەنگ</button></header>
+<main id="home">
+<section class="hero"><div><h2>سڵاو، ئەستێرەی بچووک! ⭐</h2><p>با بە یەکەوە وشەی نوێ فێربین و یاری بکەین.</p><button class="primary" onclick="openCategory('words')">دەست پێ بکە 🚀</button></div><div class="bird" aria-hidden="true">🐦</div></section>
+<div class="section-head"><h3>📚 جیهانی فێربوون</h3><small>هەڵبژێرە و فێربە</small></div>
+<section class="grid">
+<button class="cat" onclick="openCategory('words')"><span class="emoji">🍎</span><b>وشەکان</b><small>ناوی شتەکان</small></button>
+<button class="cat" onclick="openCategory('actions')"><span class="emoji">🏃</span><b>کردارەکان</b><small>چی دەکەین؟</small></button>
+<button class="cat" onclick="openCategory('sentences')"><span class="emoji">💬</span><b>ڕستەکان</b><small>قسەی جوان</small></button>
+<button class="cat" onclick="openCategory('animals')"><span class="emoji">🐮</span><b>ئاژەڵەکان</b><small>دەنگ و ناو</small></button>
+<button class="cat" onclick="openCategory('colors')"><span class="emoji">🎨</span><b>ڕەنگەکان</b><small>ڕەنگ بناسە</small></button>
+<button class="cat" onclick="openCategory('numbers')"><span class="emoji">🔢</span><b>ژمارەکان</b><small>ژماردن فێربە</small></button>
+<button class="cat" onclick="openCategory('letters')"><span class="emoji">🔤</span><b>پیتەکان</b><small>ئەلفوبێی کوردی</small></button>
+<button class="cat" onclick="openCategory('behavior')"><span class="emoji">💛</span><b>ڕەفتاری باش</b><small>هاوڕێی باش بین</small></button>
+</section>
+<div class="section-head"><h3>🎮 یارییە فێرکارییەکان</h3><small>بە یاری فێربە</small></div>
+<section class="quick">
+<button onclick="startQuiz()"><span>🧠</span><div><b>تاقیکردنەوەی زیرەکی</b><small>وەڵامی پرسیارەکان بدەرەوە</small></div></button>
+<button onclick="startMemory()"><span>🧩</span><div><b>بیرەوەری</b><small>وێنە هاوتاکان بدۆزەرەوە</small></div></button>
+<button onclick="showParents()"><span>👨‍👩‍👧</span><div><b>بەشی دایک و باوک</b><small>پێشکەوتنی منداڵ ببینە</small></div></button>
+</section>
+</main>
+<section id="content" class="panel hidden"><button class="back" onclick="goHome()">← گەڕانەوە</button><div id="contentBody"></div></section>
+<div class="footer">توانای منداڵ 💙 | هەموو ڕۆژێک شتێکی نوێ فێربە</div>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modalBody"></div></div>
+<script>
+const data={
+words:{title:"وشەکان",items:[["🍎","سێو"],["🍌","مۆز"],["🍊","پرتەقاڵ"],["🥛","شیر"],["⚽","تۆپ"],["📚","کتێب"],["🚗","ئۆتۆمبێل"],["🏠","ماڵ"],["🌞","خۆر"],["🌙","مانگ"],["🌸","گوڵ"],["💧","ئاو"]]},
+actions:{title:"کردارەکان",items:[["🏃","ڕاکردن"],["🍽️","خواردن"],["😴","خەوتن"],["📖","خوێندنەوە"],["✍️","نووسین"],["🧼","دەست شوشتن"],["⚽","یاری کردن"],["🚶","ڕۆیشتن"]]},
+animals:{title:"ئاژەڵەکان",items:[["🐱","پشیلە"],["🐶","سەگ"],["🐮","مانگا"],["🐑","مەڕ"],["🐔","مریشک"],["🦆","مەلەک"],["🐴","ئەسپ"],["🐘","فیل"],["🦁","شێر"],["🐟","ماسی"]]},
+colors:{title:"ڕەنگەکان",items:[["🔴","سوور"],["🔵","شین"],["🟢","سەوز"],["🟡","زەرد"],["🟣","مۆر"],["🟠","پرتەقاڵی"],["⚫","ڕەش"],["⚪","سپی"]]},
+numbers:{title:"ژمارەکان",items:[["1️⃣","یەک"],["2️⃣","دوو"],["3️⃣","سێ"],["4️⃣","چوار"],["5️⃣","پێنج"],["6️⃣","شەش"],["7️⃣","حەوت"],["8️⃣","هەشت"],["9️⃣","نۆ"],["🔟","دە"]]},
+letters:{title:"پیتەکان",items:[["ئ","ئەلف"],["ب","بێ"],["پ","پێ"],["ت","تێ"],["ج","جیم"],["چ","چێ"],["د","دال"],["ر","ڕێ"],["س","سین"],["ش","شین"],["ک","کاف"],["گ","گاف"]]},
+sentences:{title:"ڕستەکان",items:[["👋","سڵاو، چۆنی؟"],["🙏","تکایە یارمەتیم بدە."],["💛","سوپاس بۆ تۆ."],["🍎","من سێو دەخۆم."],["📖","من حەز لە خوێندنەوە دەکەم."],["😊","ئەمڕۆ دڵخۆشم."]]},
+behavior:{title:"ڕەفتاری باش",items:[["🤝","هاوکاری هاوڕێکانم دەکەم."],["🙏","تکایە و سوپاس دەڵێم."],["🧸","یارییەکانم هاوبەش دەکەم."],["🧼","پێش خواردن دەستم دەشۆم."],["💚","پارێزگاری لە ژینگە دەکەم."],["👂","کاتێک کەسێک قسە دەکات گوێی لێ دەگرم."]]}
+};
+let sound=true,score=Number(localStorage.getItem("tm_score")||0),learned=Number(localStorage.getItem("tm_learned")||0),quizIndex=0,quizScore=0,quizItems=[],memoryFirst=null,memoryLock=false,memoryMatched=0;
+const $=id=>document.getElementById(id);
+function speak(t){
+  if(!sound){showVoiceNotice("دەنگ ناچالاکە؛ دوگمەی دەنگ لە سەرەوە چالاک بکە.");return}
+  if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+    showVoiceNotice("ئەم وێبگەڕە پشتگیریی خوێندنەوەی دەنگی ناکات. تکایە لە Safari یان Chrome بکەرەوە.");return;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(t));
+    const voices=window.speechSynthesis.getVoices();
+    const voice=voices.find(v=>/^ckb/i.test(v.lang)) ||
+                voices.find(v=>/^ar-IQ/i.test(v.lang)) ||
+                voices.find(v=>/^ar-/i.test(v.lang));
+    if(voice){u.voice=voice;u.lang=voice.lang;}
+    else {u.lang="ar-IQ";}
+    u.rate=.78;u.pitch=1.08;u.volume=1;
+    u.onerror=()=>showVoiceNotice("دەنگی کوردی لەم ئامێرەدا بەردەست نییە یان وێبگەڕ ڕێگەی پێ نادات.");
+    window.speechSynthesis.speak(u);
+    showVoiceNotice(voice ? "دەنگی بەردەست: "+voice.name : "هیچ دەنگی کوردی نەدۆزرایەوە؛ دەنگی عەرەبی وەک جێگرەوە تاقی دەکرێتەوە.");
+  }catch(e){showVoiceNotice("نەتوانرا دەنگ دەست پێ بکات. لە Safari/Chrome تاقی بکەرەوە.");}
+}
+function showVoiceNotice(message){
+  let n=document.getElementById("voiceNotice");
+  if(!n){n=document.createElement("div");n.id="voiceNotice";n.className="muted";n.style.cssText="margin:10px 0;padding:9px 12px;background:#fff8e8;border-radius:12px";document.querySelector(".top").insertAdjacentElement("afterend",n);}
+  n.textContent=message;
+}
+$("soundToggle").onclick=()=>{
+  sound=!sound;
+  $("soundToggle").textContent=sound?"🔊 دەنگ چالاکە":"🔇 دەنگ ناچالاکە";
+  if(!sound&&"speechSynthesis"in window)window.speechSynthesis.cancel();
+  if(sound){speak("سڵاو، بەخێربێیت بۆ توانای منداڵ");}
+  else{showVoiceNotice("دەنگ ناچالاک کرا.");}
+};
+function goHome(){$("home").classList.remove("hidden");$("content").classList.add("hidden")}
+function showPanel(title,body){$("home").classList.add("hidden");$("content").classList.remove("hidden");$("contentBody").innerHTML=`<h2>${title}</h2>${body}`}
+function openCategory(k){let d=data[k];let cards=d.items.map(([e,w])=>`<article class="learn-card"><span class="pic">${e}</span><strong>${w}</strong><button onclick="speak('${w.replace(/'/g,"\\'")}');markLearned()">🔊 گوێ بگرە</button></article>`).join("");showPanel(d.title,`<p class="muted">وێنەکە ببینە، ناوەکە بخوێنەوە و دوگمەی دەنگ دابگرە.</p><div class="cards">${cards}</div>`)}
+function markLearned(){learned++;localStorage.setItem("tm_learned",learned)}
+const questions=[
+{e:"🍎",q:"ئەمە چییە؟",opts:["سێو","مۆز","تۆپ","کتێب"],a:"سێو"},
+{e:"🐮",q:"کامەیان مانگایە؟",opts:["🐱 پشیلە","🐮 مانگا","🐔 مریشک","🐟 ماسی"],a:"🐮 مانگا"},
+{e:"🔵",q:"ئەمە چ ڕەنگێکە؟",opts:["سوور","زەرد","شین","سەوز"],a:"شین"},
+{e:"😴",q:"کاتێک ماندوو دەبین چی دەکەین؟",opts:["ڕاکردن","خەوتن","خواردن","نووسین"],a:"خەوتن"},
+{e:"3️⃣",q:"دوای دوو چی دێت؟",opts:["یەک","چوار","سێ","پێنج"],a:"سێ"},
+{e:"📚",q:"کتێب بۆ چی بەکاردێت؟",opts:["خوێندنەوە","نان خواردن","خەوتن","پاڵفتە"],a:"خوێندنەوە"}
+];
+function startQuiz(){quizItems=[...questions].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;renderQuiz()}
+function renderQuiz(){if(quizIndex>=quizItems.length){score+=quizScore;localStorage.setItem("tm_score",score);showPanel("🎉 ئافەرین! تەواوت کرد",`<div class="activity"><div class="big">🏆</div><h3>تۆ ${quizScore} لە ${quizItems.length} وەڵامت ڕاست بوو!</h3><p>خاڵەکانت: ${score}</p><button class="primary" onclick="startQuiz()">دووبارە یاری بکە</button></div>`);return}
+let q=quizItems[quizIndex];showPanel("🧠 تاقیکردنەوەی زیرەکی",`<div class="bar"><i style="width:${quizIndex/quizItems.length*100}%"></i></div><p class="muted">پرسیاری ${quizIndex+1} لە ${quizItems.length}</p><div class="activity"><div class="big">${q.e}</div><h3>${q.q}</h3><div class="choices">${q.opts.map(o=>`<button class="choice" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div><div class="feedback" id="feedback"></div></div>`)}
+function answerQuiz(btn,v){let q=quizItems[quizIndex];document.querySelectorAll(".choice").forEach(b=>b.disabled=true);if(v===q.a){btn.classList.add("good");$("feedback").textContent="ئافەرین! وەڵامەکەت ڕاستە ⭐";quizScore++}else{btn.classList.add("bad");$("feedback").textContent="هەوڵێکی جوان بوو! وەڵامی ڕاست: "+q.a}setTimeout(()=>{quizIndex++;renderQuiz()},1150)}
+function startMemory(){let items=["🍎","🐱","⚽","🌞","🐸","🚗"];let deck=[...items,...items].sort(()=>Math.random()-.5);memoryFirst=null;memoryLock=false;memoryMatched=0;showPanel("🧩 یاریی بیرەوەری",`<p class="muted">دوو کارتی هاوشێوە بدۆزەرەوە.</p><div class="match-grid" id="matchGrid">${deck.map((e,i)=>`<button class="tile" data-v="${e}" onclick="flipTile(this)">${i+1}</button>`).join("")}</div><p id="matchInfo" class="feedback">هاوتاکان: ٠ لە ٦</p>`)}
+function flipTile(el){if(memoryLock||el.classList.contains("revealed")||el.classList.contains("matched"))return;el.textContent=el.dataset.v;el.classList.add("revealed");if(!memoryFirst){memoryFirst=el;return}if(memoryFirst.dataset.v===el.dataset.v){memoryFirst.classList.add("matched");el.classList.add("matched");memoryFirst.classList.remove("revealed");el.classList.remove("revealed");memoryMatched++;$("matchInfo").textContent=`هاوتاکان: ${memoryMatched} لە ٦`;memoryFirst=null;if(memoryMatched===6){score+=6;localStorage.setItem("tm_score",score);$("matchInfo").textContent="ئافەرین! هەموو هاوتاکانت دۆزییەوە 🏆"}}else{memoryLock=true;let first=memoryFirst;memoryFirst=null;setTimeout(()=>{first.textContent="؟";el.textContent="؟";first.classList.remove("revealed");el.classList.remove("revealed");memoryLock=false},750)}}
+function showParents(){showPanel("👨‍👩‍👧 بەشی دایک و باوک",`<p class="muted">ئەم زانیارییانە تەنها لەسەر ئەم ئامێرە هەڵدەگیرێن.</p><div class="parent-stat"><div class="stat"><strong>${score}</strong><small>خاڵ</small></div><div class="stat"><strong>${learned}</strong><small>جار گوێگرتن</small></div><div class="stat"><strong>${Object.keys(data).length}</strong><small>بەشی فێربوون</small></div></div><h3>ڕاسپاردە</h3><p class="muted">هەر ڕۆژ ١٠–١٥ خولەک لەگەڵ منداڵەکەت یاری بکە. وشەکان بە دەنگی بەرز دووبارە بکەنەوە و هەوڵ بدە لە ژیانی ڕۆژانەدا بەکاریان بهێنن.</p><button class="back" onclick="if(confirm('دڵنیایت دەتەوێت خاڵ و ژمارەکان بسڕیتەوە؟')){localStorage.removeItem('tm_score');localStorage.removeItem('tm_learned');score=0;learned=0;showParents()}">سڕینەوەی زانیارییەکان</button>`)}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body></html>
