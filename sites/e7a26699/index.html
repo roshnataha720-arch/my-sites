@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ستۆدیۆی ڤیدیۆ</title>
+<meta name="claude:search" content="A Sorani Kurdish video maker. Add photos, captions and a voice or music file, preview the moving scenes, then record and save a video for Telegram and social media.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--card:#fff;--ink:#1f1b16;--mute:#6d655b;--line:#e2dbd0;--acc:#b8431f}
+@media(prefers-color-scheme:dark){:root{--bg:#161412;--card:#211e1b;--ink:#f2ede6;--mute:#a79f94;--line:#38332d;--acc:#e8724a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{font-size:24px;margin:8px 0 0}p{margin:4px 0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.scene{display:flex;gap:8px;margin-top:8px;align-items:stretch}
+.scene img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.scene textarea{flex:1;resize:vertical}
+button{font:inherit;font-weight:700;border:1px solid var(--acc);border-radius:10px;padding:10px;background:transparent;color:var(--acc);cursor:pointer}
+button.main{background:var(--acc);color:#fff;width:100%}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+canvas,video{display:block;max-width:100%;max-height:65vh;margin:8px auto;border-radius:12px;background:#000}
+[hidden]{display:none!important}
+h1{color:var(--acc)}section>label{font-size:18px}
+audio{width:100%;margin-top:8px}summary{margin-top:8px;color:var(--mute);cursor:pointer}
+#mic{padding:16px;font-size:18px}#mic.live{background:#c0182b;border-color:#c0182b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:6px 14px;border-radius:99px;font-weight:400}
+.chips button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tools{display:flex;flex-direction:column;gap:4px}.tools button{padding:2px 10px;flex:1}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1c6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ستۆدیۆی ڤیدی">
+</head>
+<body>
+<main>
+<h1>ستۆدیۆی ڤیدیۆ</h1>
+<p>وێنە، نووسین و دەنگ دابنێ، ڤیدیۆکەت وەربگرە.</p>
+<section><label for="pics">١. وێنەکان هەڵبژێرە</label><input id="pics" type="file" accept="image/*" multiple><div id="scenes"></div></section>
+<section><label for="audio">٢. دەنگ یان مۆسیقا (ئارەزوومەندانە)</label><button id="mic" class="main">🎙 دەستپێکردنی تۆمارکردن</button>
+<p id="rmsg" role="status"></p><audio id="mine" controls hidden></audio>
+<button id="drop" hidden>سڕینەوەی تۆمارەکە</button>
+<details><summary>یان فایلێک لە مۆبایلەکەتەوە دابنێ</summary><input id="audio" type="file" accept="audio/*"></details>
+<label for="voice" style="margin-top:8px">کارەکتەری دەنگ</label><select id="voice" hidden><option value="none">دەنگی خۆم</option><option value="child">منداڵ</option><option value="squirrel">سمۆرە</option><option value="woman">دەنگی ناسک</option><option value="man">دەنگی گڕ</option><option value="giant">دێو</option><option value="robot">ڕۆبۆت</option><option value="ghost">تارمایی</option><option value="radio">ڕادیۆی کۆن</option></select>
+<div class="chips" id="chips"></div>
+<div class="row"><button id="hear">گوێگرتن لە دەنگەکە</button></div></section>
+<section><label for="size">٣. قەبارە</label><select id="size"><option value="720x1280">ستوونی (ستۆری و ڕیلز)</option><option value="1080x1080">چوارگۆشە</option><option value="1280x720">ئاسۆیی</option></select>
+<label for="secs" style="margin-top:8px">چرکە بۆ هەر وێنەیەک (ئەگەر دەنگ نەبێت)</label><input id="secs" type="number" min="1" max="30" value="4"></section>
+<section><canvas id="cv" width="720" height="1280"></canvas>
+<div class="row"><button id="prev">پێشبینین</button><button id="stop">وەستان</button></div>
+<div class="row"><button id="make" class="main">دروستکردنی ڤیدیۆ</button></div>
+<p id="msg" role="status"></p>
+<video id="out" controls playsinline hidden></video>
+<button id="save" class="main" hidden>پاشەکەوتکردنی ڤیدیۆ</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+let recorded=null,mr=null,scenes=[],run=0,blob=null,url=null,ac=null,busy=false,rec=null,src=null,downloads=null;
+(async()=>{try{downloads=await window.claude?.use('downloads')}catch(e){}})();
+const say=t=>$('msg').textContent=t;
+$('pics').onchange=async e=>{halt();scenes=[];$('scenes').textContent='';
+ for(const f of e.target.files){const img=new Image();img.src=URL.createObjectURL(f);
+  try{await img.decode()}catch(x){say('ئەم وێنەیە نەکرایەوە: '+f.name);continue}
+  const row=document.createElement('div');row.className='scene';
+  const t=document.createElement('textarea');t.placeholder='نووسینی سەر ئەم وێنەیە';t.oninput=()=>{if(!busy)draw(scenes.findIndex(s=>s.t===t),.3)};
+  const th=img.cloneNode();th.alt='';const tools=document.createElement('div');tools.className='tools';
+  for(const[label,title,fn]of[['↑','بردنە سەرەوە',i=>i&&([scenes[i-1],scenes[i]]=[scenes[i],scenes[i-1]],$('scenes').insertBefore(row,row.previousSibling))],['✕','سڕینەوە',i=>{scenes.splice(i,1);row.remove()}]]){
+   const bt=document.createElement('button');bt.textContent=label;bt.setAttribute('aria-label',title);bt.onclick=()=>{if(busy||mr)return;fn(scenes.findIndex(s=>s.t===t));draw(0,0)};tools.append(bt)}
+  row.append(th,t,tools);$('scenes').append(row);scenes.push({img,t})}
+ draw(0,0)};
+$('size').onchange=()=>{halt();const[w,h]=$('size').value.split('x');cv.width=+w;cv.height=+h;draw(0,0)};
+function draw(i,p){const W=cv.width,H=cv.height;g.fillStyle='#000';g.fillRect(0,0,W,H);const s=scenes[i];if(!s)return;
+ const k=Math.max(W/s.img.width,H/s.img.height)*(1+.12*(i%2?1-p:p)),w=s.img.width*k,h=s.img.height*k;
+ g.drawImage(s.img,(W-w)/2,(H-h)/2,w,h);
+ const text=s.t.value.trim();if(!text)return;
+ const fs=Math.round(Math.min(W,H)*.06);g.font='700 '+fs+'px Vazirmatn,Tahoma';g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
+ const lines=[];for(const part of text.split('\n')){let l='';for(const word of part.split(/\s+/)){const n=l?l+' '+word:word;if(l&&g.measureText(n).width>W*.86){lines.push(l);l=word}else l=n}lines.push(l)}
+ const lh=fs*1.6,top=H-H*.1-lines.length*lh;
+ g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,top-fs*.4,W,lines.length*lh+fs*.8);
+ g.fillStyle='#fff';lines.forEach((l,n)=>g.fillText(l,W/2,top+lh*(n+.5),W*.92))}
+const VOICES={child:{p:1.5},squirrel:{p:1.9},woman:{p:1.3},man:{p:.78},giant:{p:.6,echo:.2},robot:{p:.95,ring:60},ghost:{p:1.12,ring:5,echo:.55},radio:{p:1,radio:1}};
+// pitch shift that keeps the length: overlap-add stretch by p, then resample by p
+function shift(x,p,sr){if(p===1)return x;const N=Math.round(sr*.04),H=N>>1,R=Math.round(sr*.008),L=Math.ceil(x.length*p)+N,y=new Float32Array(L);let prev=0;
+ for(let o=0,k=0;o+N<L;o+=H,k++){let a=Math.round(o/p);
+  if(k){const want=prev+H;let best=-Infinity,at=a;for(let d=-R;d<=R;d+=4){const c=a+d;if(c<0)continue;let sum=0,en=1e-9;for(let i=0;i<H;i+=4){const v=x[c+i]||0;sum+=v*(x[want+i]||0);en+=v*v}const score=sum/Math.sqrt(en);if(score>best){best=score;at=c}}a=at}
+  prev=a;for(let i=0;i<N;i++){const w=k||i>=H?.5-.5*Math.cos(2*Math.PI*i/N):1;y[o+i]+=(x[a+i]||0)*w}}
+ const out=new Float32Array(x.length);for(let i=0;i<out.length;i++){const t=i*p,j=t|0,f=t-j;out[i]=(y[j]||0)*(1-f)+(y[j+1]||0)*f}return out}
+function change(buf,name){const v=VOICES[name];if(!v)return buf;const sr=buf.sampleRate,x=new Float32Array(buf.length);
+ for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i++)x[i]+=d[i]/buf.numberOfChannels}
+ const y=shift(x,v.p,sr).slice();
+ if(v.ring)for(let i=0;i<y.length;i++){const m=Math.sin(2*Math.PI*v.ring*i/sr);y[i]*=v.ring<20?.7+.3*m:.2+1.1*m}
+ if(v.radio){let lp=0,hp=0,last=0;const a=Math.exp(-2*Math.PI*3000/sr),b=Math.exp(-2*Math.PI*500/sr);for(let i=0;i<y.length;i++){lp=(1-a)*y[i]+a*lp;hp=b*(hp+lp-last);last=lp;y[i]=Math.tanh(hp*4)*.6}}
+ if(v.echo){const d=Math.round(sr*.18);for(let i=d;i<y.length;i++)y[i]+=y[i-d]*v.echo}
+ for(let i=0;i<y.length;i++)y[i]=Math.max(-1,Math.min(1,y[i]));
+ const out=ac.createBuffer(1,y.length,sr);out.getChannelData(0).set(y);return out}
+async function voiced(){const f=recorded||$('audio').files[0];if(!f)return null;const b=await ac.decodeAudioData(await f.arrayBuffer());say('گۆڕینی دەنگ…');await new Promise(r=>setTimeout(r,30));return change(b,$('voice').value)}
+async function hear(){if(mr)return;if(!recorded&&!$('audio').files[0]){say('سەرەتا دەنگت تۆمار بکە.');return}
+ halt();const me=run;lock(true);
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();const b=await voiced();if(me!==run)return;
+  src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.onended=()=>{if(me===run){lock(false);say('')}};src.start();say('لێدان…')}
+ catch(e){lock(false);say('ئەم فایلە دەنگییە نەکرایەوە. MP3 تاقی بکەرەوە.')}}
+function halt(){run++;try{src?.stop()}catch(e){}src=null;if(rec&&rec.state!=='inactive'){rec.discard=true;rec.stop()}rec=null;lock(false)}
+function lock(b){busy=b;for(const id of['make','prev','pics','audio','size','secs','voice','hear'])$(id).disabled=b}
+async function play(record){
+ if(mr){say('سەرەتا تۆمارکردنەکە بوەستێنە.');return}
+ if(!scenes.length){say('سەرەتا وێنەیەک هەڵبژێرە.');return}
+ halt();const me=run;lock(true);say('ئامادەکردن…');
+ try{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  let buf=null;const f=recorded||$('audio').files[0];
+  if(f){try{buf=await voiced()}catch(e){say('ئەم فایلە دەنگییە نەکرایەوە. MP3 تاقی بکەرەوە.');lock(false);return}}
+  await document.fonts.load('700 40px Vazirmatn','کوردی').catch(()=>{});
+  if(me!==run)return;
+  const per=buf?buf.duration/scenes.length:Math.min(30,Math.max(1,+$('secs').value||4)),total=per*scenes.length;
+  draw(0,0);
+  let dest=null;
+  if(record){
+   if(!window.MediaRecorder||!cv.captureStream){say('ئەم وێبگەڕە تۆمارکردن ناکات. Chrome یان Safari تاقی بکەرەوە.');lock(false);return}
+   const stream=cv.captureStream(30);
+   if(buf){dest=ac.createMediaStreamDestination();stream.addTrack(dest.stream.getAudioTracks()[0])}
+   const type=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+   const chunks=[],r=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6});
+   r.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+   r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(r.discard)return;
+    blob=new Blob(chunks,{type:r.mimeType||type});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+    $('out').src=url;$('out').hidden=false;$('save').hidden=false;lock(false);say('ڤیدیۆکە ئامادەیە.')};
+   rec=r;r.start(1000);
+  }
+  if(buf){src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);if(dest)src.connect(dest);src.start()}
+  const t0=performance.now();
+  (function tick(){if(me!==run)return;const t=(performance.now()-t0)/1000;
+   if(t>=total){if(record)rec.stop();else{lock(false);say('')}return}
+   const i=Math.floor(t/per);draw(i,t/per-i);
+   say((record?'تۆمارکردن… پەڕەکە دامەخە ':'پێشبینین ')+Math.round(t/total*100)+'%');requestAnimationFrame(tick)})();
+ }catch(e){halt();say('هەڵەیەک ڕوویدا: '+e.message)}
+}
+$('prev').onclick=()=>play(false);$('make').onclick=()=>play(true);
+$('hear').onclick=hear;
+for(const o of $('voice').options){const c=document.createElement('button');c.textContent=o.text;c.setAttribute('aria-pressed',o.selected);c.onclick=()=>{if(busy||mr)return;$('voice').value=o.value;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===c);if(recorded||$('audio').files[0])hear()};$('chips').append(c)}
+const rsay=t=>$('rmsg').textContent=t;
+function setRec(b){recorded=b;const a=$('mine');if(a.src)URL.revokeObjectURL(a.src);if(b)a.src=URL.createObjectURL(b);else a.removeAttribute('src');a.hidden=$('drop').hidden=!b}
+$('drop').onclick=()=>{if(busy)return;halt();setRec(null);rsay('')};
+$('audio').onchange=()=>{halt();setRec(null);rsay('')};
+$('mic').onclick=async()=>{
+ if(mr){if(mr.state==='recording')mr.stop();return}
+ if(busy)halt();
+ const no=()=>rsay('مایکرۆفۆن لێرە بەردەست نییە. ئەم لینکە لە Chrome یان Safari بکەرەوە و ڕێگە بە مایک بدە. یان لە خوارەوە فایل دابنێ.');
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){no();return}
+ $('mic').disabled=true;let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){no();$('mic').disabled=false;return}
+ $('mic').disabled=false;const chunks=[],r=new MediaRecorder(stream);let n=0,timer;
+ r.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ r.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());mr=null;$('mic').classList.remove('live');$('mic').textContent='🎙 دووبارە تۆمارکردن';$('audio').value='';setRec(new Blob(chunks,{type:r.mimeType}));rsay('تۆمارکرا. ئێستا کارەکتەرێک هەڵبژێرە.')};
+ mr=r;r.start();$('mic').classList.add('live');$('mic').textContent='⏹ وەستاندن';rsay('تۆمار دەکرێت… 0 چرکە');timer=setInterval(()=>rsay('تۆمار دەکرێت… '+(++n)+' چرکە'),1000)};
+$('stop').onclick=()=>{halt();say('وەستێنرا.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy){halt();say('وەستا، چونکە پەڕەکەت جێهێشت. دووبارە تاقی بکەرەوە.')}});
+$('save').onclick=async()=>{const name='video.'+(blob.type.includes('mp4')?'mp4':'webm');
+ try{if(downloads){await downloads.save({filename:name,data:blob})}else if(window.claude){say('لێرە ناتوانرێت پاشەکەوت بکرێت. لە وێبگەڕ بیکەرەوە.');return}
+ else{const a=document.createElement('a');a.href=url;a.download=name;a.click()}say('پاشەکەوت کرا.')}
+ catch(e){say('پاشەکەوت نەکرا: '+(e.message||e.code))}};
+draw(0,0);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body>
+</html>
