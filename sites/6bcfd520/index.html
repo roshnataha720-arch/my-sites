@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9faff">
+<title>توانای منداڵ | فێربوون بە یاری</title>
+<style>
+:root{--navy:#16465b;--muted:#668491;--blue:#19a9d1;--cyan:#dff7fc;--orange:#ff9c48;--yellow:#ffe7a3;--green:#69c99e;--pink:#ffa9c5;--line:#e3f0f2;--shadow:0 12px 32px rgba(24,93,115,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6fcfd;color:var(--navy);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;transition:transform .16s,box-shadow .16s}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+button:active{transform:scale(.97)}
+.app{max-width:1100px;margin:auto;padding:17px 20px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:58px;height:58px;border-radius:20px;background:linear-gradient(145deg,#fff,#e1f8fd);display:grid;place-items:center;box-shadow:var(--shadow);font-size:35px;border:1px solid white}
+.brand h1{font-size:23px;margin:0;font-weight:900;letter-spacing:-.4px}
+.brand p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.pill{background:white;border:1px solid var(--line);border-radius:99px;padding:11px 15px;color:var(--navy);font-weight:bold;box-shadow:0 4px 15px #16465b0b}
+.hero{position:relative;background:linear-gradient(112deg,#c8f1fa 0%,#e5f9fc 58%,#fff0d9 100%);border:1px solid white;border-radius:30px;padding:25px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);overflow:hidden;min-height:205px}
+.hero:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffffff55;left:27%;top:-130px}
+.hero>div:first-child{position:relative;z-index:1;max-width:620px}
+.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px;font-weight:900}
+.hero p{margin:0 0 17px;color:#426f7f;line-height:1.9;font-size:15px}
+.bird{font-size:clamp(82px,13vw,130px);flex-shrink:0;filter:drop-shadow(0 12px 9px #236c8524);animation:float 3.4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}
+.primary{background:linear-gradient(135deg,#18b5d8,#138fb9);color:white;border-radius:15px;padding:13px 21px;font-weight:bold;box-shadow:0 5px 0 #08799e,0 10px 18px #1489a52b}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 3px 15px}
+.section-head h3{margin:0;font-size:20px;font-weight:900}
+.section-head small{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
+.cat{background:transparent;border:0;padding:0 5px;min-height:0;box-shadow:none;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px}
+.cat .emoji{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 35% 25%,#fff 0 17%,#eafaff 18% 57%,#d8f4f8 58% 100%);border:5px solid #fff;outline:1px solid #dceff2;box-shadow:0 8px 18px #1a799014;transition:.2s}
+.cat:nth-child(4n+2) .emoji{background:radial-gradient(circle at 35% 25%,#fff 0 17%,#fff4d9 18% 57%,#ffebbd 58% 100%)}
+.cat:nth-child(4n+3) .emoji{background:radial-gradient(circle at 35% 25%,#fff 0 17%,#e7faef 18% 57%,#d6f3e4 58% 100%)}
+.cat:nth-child(4n+4) .emoji{background:radial-gradient(circle at 35% 25%,#fff 0 17%,#fff0f5 18% 57%,#ffe1ec 58% 100%)}
+.cat:hover .emoji{transform:translateY(-5px) scale(1.04);box-shadow:0 13px 24px #1a799022}
+.cat .emoji svg{width:82px;height:82px;filter:drop-shadow(0 4px 3px #245f7417)}\n.quick .quick-icon{font-size:0;width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;background:#e9f9fc}\n.quick .quick-icon svg{width:45px;height:45px}\n.cat b{font-size:15px;font-weight:900}
+.cat small{font-size:11px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;text-align:right;display:flex;align-items:center;gap:13px;color:var(--navy);box-shadow:var(--shadow)}
+.quick button:hover{transform:translateY(-3px);box-shadow:0 15px 30px #16465b15}
+.quick span{font-size:32px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#e9f9fc}
+.quick b{display:block;font-size:14px}
+.quick small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+.panel{background:white;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);margin-top:18px}
+.hidden{display:none!important}
+.back{background:#edf8fa;color:var(--navy);border-radius:12px;padding:10px 15px;margin-bottom:12px;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.learn-card{background:linear-gradient(160deg,#fff,#f1fbfd);border:1px solid var(--line);border-radius:21px;padding:17px 12px;text-align:center;color:var(--navy);box-shadow:0 5px 16px #16465b09}
+.learn-card .pic{font-size:51px;display:grid;place-items:center;margin:4px auto 8px;width:82px;height:82px;border-radius:25px;background:linear-gradient(145deg,#fff,#e8f8fc);box-shadow:inset 0 0 0 1px #d9eef2,0 7px 15px #16465b0c}
+.learn-card strong{display:block;font-size:17px;margin:9px}
+.learn-card button{background:#def5fa;color:#14637b;border-radius:12px;padding:9px 13px;margin-top:5px;font-weight:bold}
+.activity{background:linear-gradient(145deg,#f3fbfd,#fff9eb);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.activity .big{font-size:78px;margin:12px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:18px}
+.choice{background:white;border:2px solid var(--line);border-radius:16px;padding:14px;color:var(--navy);font-weight:bold;box-shadow:0 4px 12px #16465b08}
+.choice.good{border-color:#54c58c;background:#eafff3}
+.choice.bad{border-color:#ff879c;background:#fff0f3}
+.feedback{font-weight:bold;min-height:28px;margin:14px 0 0}
+.bar{height:10px;background:#e9f2f4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6acb9d,#1daed0);width:0;transition:.3s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tabs button{background:#eef8fa;color:var(--navy);border-radius:99px;padding:9px 13px}
+.tabs button.active{background:var(--blue);color:white}
+.parent-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#f3fbfd;border-radius:17px;padding:15px;text-align:center}
+.stat strong{font-size:25px;display:block}
+.stat small{color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:30px 0}
+.modal{position:fixed;inset:0;background:#0d344c88;display:grid;place-items:center;padding:18px;z-index:10}
+.modal-box{max-width:420px;width:100%;background:white;border-radius:24px;padding:22px;text-align:center}
+.modal-box h3{margin-top:0}
+.modal-box button{margin:6px}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:500px;margin:15px auto}
+.tile{aspect-ratio:1;background:#c9eff8;border-radius:15px;font-size:30px;color:var(--navy)}
+.tile.revealed,.tile.matched{background:#fff7e5}
+.tile.matched{opacity:.55}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:700px){.app{padding:12px 13px 75px}.hero{padding:19px 17px;min-height:175px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}.cat .emoji{width:104px;height:104px;font-size:45px}.cat .emoji svg{width:76px;height:76px}.quick{grid-template-columns:1fr}.brand h1{font-size:20px}.pill{padding:9px 11px;font-size:12px}.parent-stat{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1c6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="توانای منداڵ">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+ <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ee5fa"/><stop offset="1" stop-color="#159bc7"/></linearGradient>
+ <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe99a"/><stop offset="1" stop-color="#ff9e45"/></linearGradient>
+ <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc6d8"/><stop offset="1" stop-color="#f47da8"/></linearGradient>
+ <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f0c9"/><stop offset="1" stop-color="#48b987"/></linearGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#367c91" flood-opacity=".16"/></filter>
+</defs>
+<symbol id="mascot" viewBox="0 0 160 160">
+ <ellipse cx="81" cy="145" rx="43" ry="8" fill="#73c9a0" opacity=".25"/>
+ <path d="M47 117c-22-9-29-33-17-53 8-13 22-19 38-18 12-24 46-28 65-8 17 18 14 50-3 67-10 10-23 16-41 17z" fill="url(#gBlue)" stroke="#087da8" stroke-width="3"/>
+ <path d="M51 85C28 77 20 58 31 44c4 17 15 21 29 20M99 43c-4-19 8-31 21-31-6 11-4 20 4 27" fill="#168fc0" stroke="#087da8" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M52 91c-22-3-32 9-27 27 11-8 19-7 30-2M111 91c20-4 32 8 27 25-10-8-19-7-29-1" fill="#55c7ed" stroke="#087da8" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="72" cy="75" rx="17" ry="20" fill="white"/><ellipse cx="111" cy="72" rx="17" ry="20" fill="white"/>
+ <ellipse cx="77" cy="77" rx="8" ry="11" fill="#123b50"/><ellipse cx="106" cy="74" rx="8" ry="11" fill="#123b50"/>
+ <circle cx="80" cy="73" r="3" fill="white"/><circle cx="109" cy="70" r="3" fill="white"/>
+ <path d="M81 94c11-13 27-13 39-1-7 15-26 21-39 1z" fill="#f47c40" stroke="#c65b2d" stroke-width="2"/>
+ <path d="M47 112c12 8 27 11 43 9 13-1 24-7 32-15-3 21-19 34-40 34-18 0-31-10-35-28z" fill="#f45c79"/>
+ <path d="M62 140l-5 10m20-9-1 10m-16 0h-13m29 0h13" stroke="#e78a35" stroke-width="5" stroke-linecap="round"/>
+ <path d="M41 43l-8-9 15 2M52 30l-2-13 12 12" fill="#ffcf68"/>
+</symbol>
+<symbol id="ic-words" viewBox="0 0 100 100"><g filter="url(#softShadow)"><path d="M19 28q0-8 9-8h44q9 0 9 9v42q0 8-9 8H28q-9 0-9-8z" fill="#fff" stroke="#168eb6" stroke-width="3"/><path d="M28 35h44M28 47h30" stroke="#9bdbe9" stroke-width="5" stroke-linecap="round"/><path d="M54 58c0-12 20-15 25-4 5 10-8 19-25 23-16-4-29-13-24-23 5-11 24-8 24 4z" fill="#f47e9f"/><path d="M53 53c-1-6 2-10 7-13" stroke="#48ae79" stroke-width="4" stroke-linecap="round"/></g></symbol>
+<symbol id="ic-actions" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="#fff1ce"/><path d="M46 18l-12 31h17l-7 33 26-42H53l8-22z" fill="#ffad45" stroke="#df812f" stroke-width="3" stroke-linejoin="round"/><path d="M18 30l8 4m-8 30 9-3m51-33 8-5m-5 56 8 4" stroke="#f08e52" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="ic-sentences" viewBox="0 0 100 100"><path d="M16 22q0-9 10-9h48q10 0 10 10v33q0 10-10 10H47L29 82V66h-3q-10 0-10-10z" fill="#fff" stroke="#249fc1" stroke-width="3"/><path d="M31 34h38M31 46h30" stroke="#75cfe3" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="68" r="17" fill="#ffad54"/><path d="M62 68l6 6 11-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-animals" viewBox="0 0 100 100"><path d="M27 42c-3-16 4-24 13-20l10 11 10-11c9-4 16 4 13 20 8 9 8 29-1 38-11 11-34 11-45 0-9-9-9-29 0-38z" fill="#fff" stroke="#b57a4a" stroke-width="3"/><path d="M29 39L19 27q-5-9-9-1l4 24M71 39l10-12q5-9 9-1l-4 24" fill="#e6a96d" stroke="#b57a4a" stroke-width="3"/><circle cx="39" cy="53" r="4" fill="#3c5260"/><circle cx="61" cy="53" r="4" fill="#3c5260"/><ellipse cx="50" cy="66" rx="10" ry="7" fill="#f5a1a4"/><path d="M43 76q7 7 14 0" fill="none" stroke="#8c5c43" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="ic-colors" viewBox="0 0 100 100"><path d="M50 13a37 37 0 1 0 0 74h8q10 0 7-10-2-7 6-9 16-4 16-20A35 35 0 0 0 50 13z" fill="#fff" stroke="#b3dce5" stroke-width="3"/><circle cx="33" cy="42" r="8" fill="#ff7183"/><circle cx="51" cy="31" r="8" fill="#ffcb52"/><circle cx="69" cy="43" r="8" fill="#64c99a"/><circle cx="39" cy="64" r="8" fill="#6bb9ed"/><path d="M57 58q11-6 13 5" stroke="#b48be6" stroke-width="9" stroke-linecap="round"/></symbol>
+<symbol id="ic-numbers" viewBox="0 0 100 100"><rect x="17" y="17" width="66" height="66" rx="17" fill="#e8f8ed" stroke="#59b989" stroke-width="3"/><path d="M35 40l10-9v39m10-30q3-10 13-8 14 3 6 17L56 70h21" fill="none" stroke="#228e68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-letters" viewBox="0 0 100 100"><path d="M17 23q0-9 9-9h48q9 0 9 9v54q0 9-9 9H26q-9 0-9-9z" fill="#f0eaff" stroke="#9879d5" stroke-width="3"/><path d="M31 68l17-39 20 39m-29-12h22" fill="none" stroke="#7253b9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="73" cy="28" r="6" fill="#ffad54"/></symbol>
+<symbol id="ic-behavior" viewBox="0 0 100 100"><path d="M50 80S14 59 14 37c0-18 24-25 36-7 12-18 36-11 36 7 0 22-36 43-36 43z" fill="url(#gPink)" stroke="#e77b9e" stroke-width="3"/><path d="M32 49l12 12 25-27" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-quiz" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="#fff0c9"/><path d="M36 37q2-16 18-14 16 2 14 17-1 9-13 15-5 3-5 10" fill="none" stroke="#e99a39" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="77" r="4" fill="#e99a39"/></symbol>
+<symbol id="ic-memory" viewBox="0 0 100 100"><rect x="17" y="22" width="29" height="39" rx="7" fill="#7dd2e9" stroke="#248eae" stroke-width="3"/><rect x="54" y="22" width="29" height="39" rx="7" fill="#ffc56b" stroke="#d98c35" stroke-width="3"/><rect x="35" y="51" width="30" height="35" rx="7" fill="#b7e8c9" stroke="#56a97b" stroke-width="3"/><path d="M31 40h1m37 0h1m-22 27h8" stroke="white" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="ic-family" viewBox="0 0 100 100"><circle cx="50" cy="29" r="13" fill="#f4b26f"/><circle cx="24" cy="42" r="10" fill="#f6c18a"/><circle cx="76" cy="42" r="10" fill="#f6c18a"/><path d="M25 80q0-27 25-27t25 27M5 82q0-23 19-23 8 0 13 7M95 82q0-23-19-23-8 0-13 7" fill="#6dc6e3" stroke="#338da9" stroke-width="3"/></symbol>
+</svg>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 160 160" width="48" height="48"><use href="#mascot"/></svg></div><div><h1>توانای منداڵ</h1><p>فێربوون، یاریکردن، گەشەکردن</p></div></div><button class="pill" id="soundToggle" aria-label="دەنگ">🔊 تاقیکردنەوەی دەنگ</button></header>
+<main id="home">
+<section class="hero"><div><h2>سڵاو، ئەستێرەی بچووک! ⭐</h2><p>با بە یەکەوە وشەی نوێ فێربین و یاری بکەین.</p><button class="primary" onclick="openCategory('words')">دەست پێ بکە 🚀</button></div><div class="bird" aria-hidden="true"><svg viewBox="0 0 160 160" width="140" height="140"><use href="#mascot"/></svg></div></section>
+<div class="section-head"><h3>📚 جیهانی فێربوون</h3><small>هەڵبژێرە و فێربە</small></div>
+<section class="grid">
+<button class="cat" onclick="openCategory('words')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-words"/></svg></span><b>وشەکان</b><small>ناوی شتەکان</small></button>
+<button class="cat" onclick="openCategory('actions')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-actions"/></svg></span><b>کردارەکان</b><small>چی دەکەین؟</small></button>
+<button class="cat" onclick="openCategory('sentences')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-sentences"/></svg></span><b>ڕستەکان</b><small>قسەی جوان</small></button>
+<button class="cat" onclick="openCategory('animals')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-animals"/></svg></span><b>ئاژەڵەکان</b><small>دەنگ و ناو</small></button>
+<button class="cat" onclick="openCategory('colors')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-colors"/></svg></span><b>ڕەنگەکان</b><small>ڕەنگ بناسە</small></button>
+<button class="cat" onclick="openCategory('numbers')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-numbers"/></svg></span><b>ژمارەکان</b><small>ژماردن فێربە</small></button>
+<button class="cat" onclick="openCategory('letters')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-letters"/></svg></span><b>پیتەکان</b><small>ئەلفوبێی کوردی</small></button>
+<button class="cat" onclick="openCategory('behavior')"><span class="emoji"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><use href="#ic-behavior"/></svg></span><b>ڕەفتاری باش</b><small>هاوڕێی باش بین</small></button>
+</section>
+<div class="section-head"><h3>🎮 یارییە فێرکارییەکان</h3><small>بە یاری فێربە</small></div>
+<section class="quick">
+<button onclick="startQuiz()"><span class="quick-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-quiz"/></svg></span><div><b>تاقیکردنەوەی زیرەکی</b><small>وەڵامی پرسیارەکان بدەرەوە</small></div></button>
+<button onclick="startMemory()"><span class="quick-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-memory"/></svg></span><div><b>بیرەوەری</b><small>وێنە هاوتاکان بدۆزەرەوە</small></div></button>
+<button onclick="showParents()"><span class="quick-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-family"/></svg></span><div><b>بەشی دایک و باوک</b><small>پێشکەوتنی منداڵ ببینە</small></div></button>
+</section>
+</main>
+<section id="content" class="panel hidden"><button class="back" onclick="goHome()">← گەڕانەوە</button><div id="contentBody"></div></section>
+<div class="footer">توانای منداڵ 💙 | هەموو ڕۆژێک شتێکی نوێ فێربە</div>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modalBody"></div></div>
+<script>
+const data={
+words:{title:"وشەکان",items:[["🍎","سێو"],["🍌","مۆز"],["🍊","پرتەقاڵ"],["🥛","شیر"],["⚽","تۆپ"],["📚","کتێب"],["🚗","ئۆتۆمبێل"],["🏠","ماڵ"],["🌞","خۆر"],["🌙","مانگ"],["🌸","گوڵ"],["💧","ئاو"]]},
+actions:{title:"کردارەکان",items:[["🏃","ڕاکردن"],["🍽️","خواردن"],["😴","خەوتن"],["📖","خوێندنەوە"],["✍️","نووسین"],["🧼","دەست شوشتن"],["⚽","یاری کردن"],["🚶","ڕۆیشتن"]]},
+animals:{title:"ئاژەڵەکان",items:[["🐱","پشیلە"],["🐶","سەگ"],["🐮","مانگا"],["🐑","مەڕ"],["🐔","مریشک"],["🦆","مەلەک"],["🐴","ئەسپ"],["🐘","فیل"],["🦁","شێر"],["🐟","ماسی"]]},
+colors:{title:"ڕەنگەکان",items:[["🔴","سوور"],["🔵","شین"],["🟢","سەوز"],["🟡","زەرد"],["🟣","مۆر"],["🟠","پرتەقاڵی"],["⚫","ڕەش"],["⚪","سپی"]]},
+numbers:{title:"ژمارەکان",items:[["1️⃣","یەک"],["2️⃣","دوو"],["3️⃣","سێ"],["4️⃣","چوار"],["5️⃣","پێنج"],["6️⃣","شەش"],["7️⃣","حەوت"],["8️⃣","هەشت"],["9️⃣","نۆ"],["🔟","دە"]]},
+letters:{title:"پیتەکان",items:[["ئ","ئەلف"],["ب","بێ"],["پ","پێ"],["ت","تێ"],["ج","جیم"],["چ","چێ"],["د","دال"],["ر","ڕێ"],["س","سین"],["ش","شین"],["ک","کاف"],["گ","گاف"]]},
+sentences:{title:"ڕستەکان",items:[["👋","سڵاو، چۆنی؟"],["🙏","تکایە یارمەتیم بدە."],["💛","سوپاس بۆ تۆ."],["🍎","من سێو دەخۆم."],["📖","من حەز لە خوێندنەوە دەکەم."],["😊","ئەمڕۆ دڵخۆشم."]]},
+behavior:{title:"ڕەفتاری باش",items:[["🤝","هاوکاری هاوڕێکانم دەکەم."],["🙏","تکایە و سوپاس دەڵێم."],["🧸","یارییەکانم هاوبەش دەکەم."],["🧼","پێش خواردن دەستم دەشۆم."],["💚","پارێزگاری لە ژینگە دەکەم."],["👂","کاتێک کەسێک قسە دەکات گوێی لێ دەگرم."]]}
+};
+let sound=true,score=Number(localStorage.getItem("tm_score")||0),learned=Number(localStorage.getItem("tm_learned")||0),quizIndex=0,quizScore=0,quizItems=[],memoryFirst=null,memoryLock=false,memoryMatched=0;
+const $=id=>document.getElementById(id);
+function speak(t){
+  showVoiceNotice("دەنگی ڕەسەنی سۆرانی بۆ ئەم وشەیە هێشتا نەبەستراوەتەوە. دەنگی عەرەبی یان ئینگلیزی بەکاری ناهێنین.");
+}
+function showVoiceNotice(message){
+  let n=document.getElementById("voiceNotice");
+  if(!n){n=document.createElement("div");n.id="voiceNotice";n.className="muted";n.style.cssText="margin:10px 0;padding:9px 12px;background:#fff8e8;border-radius:12px";document.querySelector(".top").insertAdjacentElement("afterend",n);}
+  n.textContent=message;
+}
+$("soundToggle").onclick=()=>{
+  showVoiceNotice("دەنگی ئەپەکە تەنها کاتێک چالاک دەبێت کە دەنگی ڕەسەنی سۆرانی زیاد بکرێت.");
+};
+function goHome(){$("home").classList.remove("hidden");$("content").classList.add("hidden")}
+function showPanel(title,body){$("home").classList.add("hidden");$("content").classList.remove("hidden");$("contentBody").innerHTML=`<h2>${title}</h2>${body}`}
+function openCategory(k){let d=data[k];let cards=d.items.map(([e,w])=>`<article class="learn-card"><span class="pic" aria-hidden="true">${e}</span><strong>${w}</strong><button onclick="speak('${w.replace(/'/g,"\\'")}');markLearned()">🔊 گوێ بگرە</button></article>`).join("");showPanel(d.title,`<p class="muted">وێنەکە ببینە، ناوەکە بخوێنەوە و دوگمەی دەنگ دابگرە.</p><div class="cards">${cards}</div>`)}
+function markLearned(){learned++;localStorage.setItem("tm_learned",learned)}
+const questions=[
+{e:"🍎",q:"ئەمە چییە؟",opts:["سێو","مۆز","تۆپ","کتێب"],a:"سێو"},
+{e:"🐮",q:"کامەیان مانگایە؟",opts:["🐱 پشیلە","🐮 مانگا","🐔 مریشک","🐟 ماسی"],a:"🐮 مانگا"},
+{e:"🔵",q:"ئەمە چ ڕەنگێکە؟",opts:["سوور","زەرد","شین","سەوز"],a:"شین"},
+{e:"😴",q:"کاتێک ماندوو دەبین چی دەکەین؟",opts:["ڕاکردن","خەوتن","خواردن","نووسین"],a:"خەوتن"},
+{e:"3️⃣",q:"دوای دوو چی دێت؟",opts:["یەک","چوار","سێ","پێنج"],a:"سێ"},
+{e:"📚",q:"کتێب بۆ چی بەکاردێت؟",opts:["خوێندنەوە","نان خواردن","خەوتن","پاڵفتە"],a:"خوێندنەوە"}
+];
+function startQuiz(){quizItems=[...questions].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;renderQuiz()}
+function renderQuiz(){if(quizIndex>=quizItems.length){score+=quizScore;localStorage.setItem("tm_score",score);showPanel("🎉 ئافەرین! تەواوت کرد",`<div class="activity"><div class="big">🏆</div><h3>تۆ ${quizScore} لە ${quizItems.length} وەڵامت ڕاست بوو!</h3><p>خاڵەکانت: ${score}</p><button class="primary" onclick="startQuiz()">دووبارە یاری بکە</button></div>`);return}
+let q=quizItems[quizIndex];showPanel("🧠 تاقیکردنەوەی زیرەکی",`<div class="bar"><i style="width:${quizIndex/quizItems.length*100}%"></i></div><p class="muted">پرسیاری ${quizIndex+1} لە ${quizItems.length}</p><div class="activity"><div class="big">${q.e}</div><h3>${q.q}</h3><div class="choices">${q.opts.map(o=>`<button class="choice" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div><div class="feedback" id="feedback"></div></div>`)}
+function answerQuiz(btn,v){let q=quizItems[quizIndex];document.querySelectorAll(".choice").forEach(b=>b.disabled=true);if(v===q.a){btn.classList.add("good");$("feedback").textContent="ئافەرین! وەڵامەکەت ڕاستە ⭐";quizScore++}else{btn.classList.add("bad");$("feedback").textContent="هەوڵێکی جوان بوو! وەڵامی ڕاست: "+q.a}setTimeout(()=>{quizIndex++;renderQuiz()},1150)}
+function startMemory(){let items=["🍎","🐱","⚽","🌞","🐸","🚗"];let deck=[...items,...items].sort(()=>Math.random()-.5);memoryFirst=null;memoryLock=false;memoryMatched=0;showPanel("🧩 یاریی بیرەوەری",`<p class="muted">دوو کارتی هاوشێوە بدۆزەرەوە.</p><div class="match-grid" id="matchGrid">${deck.map((e,i)=>`<button class="tile" data-v="${e}" onclick="flipTile(this)">${i+1}</button>`).join("")}</div><p id="matchInfo" class="feedback">هاوتاکان: ٠ لە ٦</p>`)}
+function flipTile(el){if(memoryLock||el.classList.contains("revealed")||el.classList.contains("matched"))return;el.textContent=el.dataset.v;el.classList.add("revealed");if(!memoryFirst){memoryFirst=el;return}if(memoryFirst.dataset.v===el.dataset.v){memoryFirst.classList.add("matched");el.classList.add("matched");memoryFirst.classList.remove("revealed");el.classList.remove("revealed");memoryMatched++;$("matchInfo").textContent=`هاوتاکان: ${memoryMatched} لە ٦`;memoryFirst=null;if(memoryMatched===6){score+=6;localStorage.setItem("tm_score",score);$("matchInfo").textContent="ئافەرین! هەموو هاوتاکانت دۆزییەوە 🏆"}}else{memoryLock=true;let first=memoryFirst;memoryFirst=null;setTimeout(()=>{first.textContent="؟";el.textContent="؟";first.classList.remove("revealed");el.classList.remove("revealed");memoryLock=false},750)}}
+function showParents(){showPanel("👨‍👩‍👧 بەشی دایک و باوک",`<p class="muted">ئەم زانیارییانە تەنها لەسەر ئەم ئامێرە هەڵدەگیرێن.</p><div class="parent-stat"><div class="stat"><strong>${score}</strong><small>خاڵ</small></div><div class="stat"><strong>${learned}</strong><small>جار گوێگرتن</small></div><div class="stat"><strong>${Object.keys(data).length}</strong><small>بەشی فێربوون</small></div></div><h3>ڕاسپاردە</h3><p class="muted">هەر ڕۆژ ١٠–١٥ خولەک لەگەڵ منداڵەکەت یاری بکە. وشەکان بە دەنگی بەرز دووبارە بکەنەوە و هەوڵ بدە لە ژیانی ڕۆژانەدا بەکاریان بهێنن.</p><button class="back" onclick="if(confirm('دڵنیایت دەتەوێت خاڵ و ژمارەکان بسڕیتەوە؟')){localStorage.removeItem('tm_score');localStorage.removeItem('tm_learned');score=0;learned=0;showParents()}">سڕینەوەی زانیارییەکان</button>`)}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js");
+  });
+}
+</script>
+</body></html>
